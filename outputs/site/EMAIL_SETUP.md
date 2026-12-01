@@ -20,7 +20,7 @@ The sender domain must be verified in Resend.
 - `MS_GRAPH_CLIENT_SECRET=<Entra application client secret>`
 - `IT_SUPPORT_FROM_EMAIL=<mailbox address used to send>`
 
-The Entra application needs Microsoft Graph **Mail.Send** application permission with administrator consent. Use a dedicated service mailbox and apply your organization's Exchange application access scope to it.
+The Entra application needs Microsoft Graph **Mail.Send** application permission with administrator consent. Scope the Exchange Online **Application Mail.Send** role to `kaleb.afework@hayatbrown.com` using Exchange Online RBAC for Applications. Do not also grant an unscoped organization-wide Entra `Mail.Send` permission: Microsoft treats Entra and Exchange RBAC grants as additive, which would remove the mailbox restriction. Exchange Online RBAC for Applications replaces the legacy Application Access Policies.
 
 After configuration, an active service desk admin can use **Admin console → Send test email**. Each submitted ticket sends an email to `kaleb.afework@hayatbrown.com` with the ticket number, summary, category, priority, requester, and a link to the service desk. Ticket descriptions and screenshots are not included in email.
 
